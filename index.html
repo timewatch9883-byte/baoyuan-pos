@@ -2,26 +2,36 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <!-- 確保在手機裝置上畫面比例正確 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的應用程式</title>
-    <style>
-        /* 清除預設邊距，並讓 iframe 填滿整個螢幕 */
-        body, html {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            overflow: hidden;
-        }
-        iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-    </style>
+    <title>我的無警告網頁</title>
 </head>
 <body>
-    <!-- 請將下方 src 裡面的網址，替換成您剛剛部署完成的 GAS /exec 網址 -->
-    <iframe src="https://script.google.com/macros/s/AKfycbzU3J9eWMYgKujQ2RxxN23LBfUxtFBuAhYVRmUi5DRgA7cixDWzv2NZGh0IY_2vCks/exec></iframe>
+    <h1>這是放在 GitHub 的乾淨網頁</h1>
+    <button id="getDataBtn">從 Apps Script 獲取資料</button>
+    <p id="result"></p>
+
+    <script>
+        // 將這裡替換成你剛剛複製的 GAS Web App URL
+        const GAS_URL = 'https://script.google.com/macros/s/你的部署ID/exec';
+
+        document.getElementById('getDataBtn').addEventListener('click', () => {
+            document.getElementById('result').innerText = '載入中...';
+            
+            // 呼叫 GAS API
+            fetch(GAS_URL, {
+                method: 'GET', 
+                // GAS 有時候會需要 redirect，加上 follow 確保能夠順利轉址取得資料
+                redirect: 'follow' 
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('result').innerText = data.message;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('result').innerText = '發生錯誤，請檢查 Console';
+            });
+        });
+    </script>
 </body>
 </html>
