@@ -1,37 +1,26 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的無警告網頁</title>
+  <meta charset="UTF-8">
+  <!-- 鎖定螢幕比例，防止手機端縮放 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>寶緣石頭火鍋 - 結帳系統</title>
+  <style>
+    body, html {
+      margin: 0; padding: 0; height: 100%; overflow: hidden; background-color: #FFF8F9;
+    }
+    /* 核心魔法：利用負的 top 把藍色警告條往上推移藏起來 */
+    iframe {
+      position: absolute;
+      top: -30px; /* 隱藏上方約 30px 的 GAS 警告條 */
+      left: 0;
+      width: 100%;
+      height: calc(100% + 30px); /* 補回高度 */
+      border: none;
+    }
+  </style>
 </head>
 <body>
-    <h1>這是放在 GitHub 的乾淨網頁</h1>
-    <button id="getDataBtn">從 Apps Script 獲取資料</button>
-    <p id="result"></p>
-
-    <script>
-        // 將這裡替換成你剛剛複製的 GAS Web App URL
-        const GAS_URL = 'https://script.google.com/macros/s/你的部署ID/exec';
-
-        document.getElementById('getDataBtn').addEventListener('click', () => {
-            document.getElementById('result').innerText = '載入中...';
-            
-            // 呼叫 GAS API
-            fetch(GAS_URL, {
-                method: 'GET', 
-                // GAS 有時候會需要 redirect，加上 follow 確保能夠順利轉址取得資料
-                redirect: 'follow' 
-            })
-            .then(response => response.json())
-            .then(data => {
-                document.getElementById('result').innerText = data.message;
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                document.getElementById('result').innerText = '發生錯誤，請檢查 Console';
-            });
-        });
-    </script>
+  <iframe src="https://script.google.com/macros/s/AKfycby3qWVZ7bqI5YZAa_io2_bH-Sz1V7CdlzSOAmlAeMS5LCnWFoFfyEJfSEmqmDUhCeId4A/exec" allow="fullscreen"></iframe>
 </body>
 </html>
